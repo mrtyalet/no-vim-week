@@ -7,8 +7,8 @@ namespace fuckvim
     {
         private void Update()
         {
-            if (novimshit.hidevim() & novimshit.showsnow())
-                enabled = false;
+            novimshit.hidevim();
+            novimshit.showsnow();
         }
     }
 }
