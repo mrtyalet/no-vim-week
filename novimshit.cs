@@ -6,18 +6,30 @@ namespace fuckvim
     {
         public static bool hidevim()
         {
-            GameObject root = GameObject.Find("City_Pretty/12_11_VIM_Week"); 
+            Transform root = GameObject.Find("City_Pretty/12_11_VIM_Week").transform;
 
-            root.SetActive(false);
+            foreach (Transform child in root)
+            {
+                if (child.name != "SnowGlobe_Experience")
+                    child.gameObject.SetActive(false);
+            }
+
             return true;
         }
 
         public static bool showsnow()
         {
-            Transform root = GameObject.Find("City_Pretty/2026_Holiday_City/PostVIMWeekOn").transform;
+            var city = GameObject.Find("City_Pretty").transform;
+            foreach (Transform c in city.Find("2026_Holiday_City/PostVIMWeekOn"))
+                c.gameObject.SetActive(true);
 
-            for (int i = 0; i < root.childCount; i++)
-                root.GetChild(i).gameObject.SetActive(true);
+            var stage = city.Find("12_11_VIM_Week/SnowGlobe_Experience/SnowGlobe_Stage");
+            stage.Find("VIMWeek").gameObject.SetActive(false);
+
+            var post = stage.Find("PostVIMWeekOn");
+            post.gameObject.SetActive(true);
+            ((Behaviour)post.GetComponent("TitleDataActivation")).enabled = false;
+            post.Find("SnowGlobe_Stage_GlassCracked").gameObject.SetActive(true);
 
             return true;
         }
